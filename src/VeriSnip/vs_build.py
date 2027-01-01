@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import argparse
+from importlib.metadata import PackageNotFoundError, version
 from typing import Any
 
 from .vs_colours import INFO, OK, WARNING, NOTE, ERROR, DEBUG, CRITICAL, vs_print
@@ -460,8 +461,13 @@ def substitute_vs_file(source_file: str, sources_list: list[str]) -> str:
 
 
 def build_parser():
+    try:
+        release = version("VeriSnip")
+    except PackageNotFoundError:
+        release = "uninstalled"
+
     description = (
-        "VeriSnip (VS) version 0.0.4\n"
+        f"VeriSnip (VS) version {release}\n"
         "Create a build directory containing all the compiled hardware."
     )
     epilog = (
@@ -485,6 +491,7 @@ def build_parser():
         epilog=epilog,
         formatter_class=argparse.RawTextHelpFormatter,
     )
+    parser.add_argument("-V", "--version", action="version", version=f"%(prog)s {release}")
     parser.add_argument("module_name", nargs="?", help="Name of the main RTL top module.")
     parser.add_argument("--TestBench", dest="testbench_name", help="Testbench module name.")
     parser.add_argument("--Boards", dest="boards", default="", help="Space-separated list of board top modules.")

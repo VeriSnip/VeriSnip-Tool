@@ -51,6 +51,8 @@ Example of calling ***vs\_build***:
 or
 `./*vs_build* --help`
 
+Print the installed VeriSnip version with `vs_build -V` or `vs_build --version`.
+
 ### Using Verilog Snippets (.vs)
 
 Users need to include the corresponding `.vs` file in their Verilog modules to enable VeriSnip to search for or generate a Verilog Snippet. For example:
